@@ -7,24 +7,26 @@ MIT licensed. Originally authored.
 ## The loop
 
 ```
-  ┌─────────┐    ┌─────┐    ┌───────────┐    ┌────────┐
-  │ Explore │ -> │ PRD │ -> │ Implement │ -> │ Verify │ -> ship
-  └─────────┘    └─────┘    └─────┬─────┘    └────┬───┘
-                    ^             │               │
-                    └──── iterate ┴──── iterate ──┘
+  ┌─────────┐    ┌─────┐    ┌───────┐    ┌───────────┐    ┌────────┐
+  │ Explore │ -> │ PRD │ -> │ Grill │ -> │ Implement │ -> │ Verify │ -> ship
+  └─────────┘    └─────┘    └───────┘    └─────┬─────┘    └────┬───┘
+                              ^                │               │
+                              └──── iterate ───┴──── iterate ──┘
 
   Claude Design  <->  UI   (runs on every visual change)
 ```
 
-Define behavior first (PRD), implement the smallest diff that satisfies it, verify with real gates, ship. Design changes flow through Claude Design and back into the codebase via `design-sync`.
+Define behavior first (PRD), grill it until the design and dependencies are locked, implement the smallest diff that satisfies it, verify with real gates, ship. Design changes flow through Claude Design and back into the codebase via `design-sync`.
 
 ## What is in here
 
 - `skills/` — Claude Code commands you drop into `.claude/commands/`:
   - `prd` — define a feature as a behavioral PRD via polling.
+  - `prd-grill-me` — grill a draft PRD with relentless polling rounds until design, behavior, and dependencies are locked.
   - `implement` — implement a PRD with minimal diffs, grow tests from the acceptance.
   - `verify` — run lint, typecheck, tests, and build; report honestly.
   - `design-sync` — integrate a Claude Design handoff (tokens + components) into a Next.js + Tailwind + shadcn app.
+  - `reconcile` — diff a shipped product against its PRD, log the deltas, and update the spec.
 - `templates/` — `prd-template.md`, `exploration-template.md`.
 - `mcp-server/` — a small MCP server (stdio) with three tools:
   - `schema_introspect` — parse a Prisma schema into models + fields.
@@ -33,7 +35,7 @@ Define behavior first (PRD), implement the smallest diff that satisfies it, veri
 
 ## Use the skills
 
-Copy the files in `skills/` into your project's `.claude/commands/` (rename without the `.md` if your client expects bare command names). Then invoke `/prd`, `/implement`, `/verify`, `/design-sync` in Claude Code.
+Copy the files in `skills/` into your project's `.claude/commands/` (rename without the `.md` if your client expects bare command names). Then invoke `/prd`, `/prd-grill-me`, `/implement`, `/verify`, `/design-sync`, `/reconcile` in Claude Code.
 
 ## Use the MCP server
 
