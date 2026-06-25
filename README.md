@@ -8,7 +8,7 @@ MIT licensed. Originally authored.
 
 ```
   ┌─────────┐    ┌─────┐    ┌───────┐    ┌───────────┐    ┌────────┐
-  │ Explore │ -> │ PRD │ -> │ Grill │ -> │ Implement │ -> │ Verify │ -> ship
+  │ Explore │ -> │ PRD │ -> │ Grill │ -> │ Implement │ -> │ Verify │ -> ship -> learn
   └─────────┘    └─────┘    └───────┘    └─────┬─────┘    └────┬───┘
                               ^                │               │
                               └──── iterate ───┴──── iterate ──┘
@@ -16,7 +16,7 @@ MIT licensed. Originally authored.
   Claude Design  <->  UI   (runs on every visual change)
 ```
 
-Define behavior first (PRD), grill it until the design and dependencies are locked, implement the smallest diff that satisfies it, verify with real gates, ship. Design changes flow through Claude Design and back into the codebase via `design-sync`.
+Define behavior first (PRD), grill it until the design and dependencies are locked, implement the smallest diff that satisfies it, verify with real gates, ship. Design changes flow through Claude Design and back into the codebase via `design-sync`. After each session, `learn` reflects on what worked and what fought back, feeding the lessons back into the repo context, memory, and skills so the next run starts better-equipped.
 
 ## What is in here
 
@@ -27,6 +27,7 @@ Define behavior first (PRD), grill it until the design and dependencies are lock
   - `verify` — run lint, typecheck, tests, and build; report honestly.
   - `design-sync` — integrate a Claude Design handoff (tokens + components) into a Next.js + Tailwind + shadcn app.
   - `reconcile` — diff a shipped product against its PRD, log the deltas, and update the spec.
+  - `learnings` — reflect on the session and feed the lessons back into repo context, memory, and skills.
 - `templates/` — `prd-template.md`, `exploration-template.md`.
 - `mcp-server/` — a small MCP server (stdio) with three tools:
   - `schema_introspect` — parse a Prisma schema into models + fields.
@@ -35,7 +36,7 @@ Define behavior first (PRD), grill it until the design and dependencies are lock
 
 ## Use the skills
 
-Copy the files in `skills/` into your project's `.claude/commands/` (rename without the `.md` if your client expects bare command names). Then invoke `/prd`, `/prd-grill-me`, `/implement`, `/verify`, `/design-sync`, `/reconcile` in Claude Code.
+Copy the files in `skills/` into your project's `.claude/commands/` (rename without the `.md` if your client expects bare command names). Then invoke `/prd`, `/prd-grill-me`, `/implement`, `/verify`, `/design-sync`, `/reconcile`, `/learnings` in Claude Code.
 
 ## Use the MCP server
 
